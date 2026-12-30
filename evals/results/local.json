@@ -1,0 +1,2362 @@
+{
+  "k": 5,
+  "models": {
+    "dense": [
+      "sentence-transformers/all-MiniLM-L6-v2",
+      "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21"
+    ],
+    "cross": [
+      "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "c80a8b34256ea453093d612e3ac48d3d965a0c0a48c7906709af8b8e28461bf9"
+    ]
+  },
+  "versions": {
+    "Apple": "200c1468f50b862e816b3fe3032295fe16e9be1b068ec91d191d0d053779d164",
+    "Microsoft": "02a788b3b31b274479895f2207218c6bfe3c9e51f6b7d3a059980fe7d4f62207",
+    "Tesla": "3571c60588a121b0387b7346af4b9f8c8ca32cd4af1d458a434e404b5bb8b4b1"
+  },
+  "context_tokens": 1800,
+  "depth": 24,
+  "summary": {
+    "keyword": {
+      "retrieval": {
+        "mrr": 0.57593,
+        "ndcg": 0.63945,
+        "precision": 0.16667,
+        "recall": 0.83333
+      },
+      "generation": {
+        "abstained": 0.28571,
+        "citation": 0.71429,
+        "correct": 0.85714,
+        "faithful": 0.71429,
+        "hallucinated": 0.0
+      },
+      "abstention_accuracy": 0.8571428571428571,
+      "latency_ms": {
+        "p50": 2.19,
+        "p95": 4.01,
+        "p99": 4.18
+      }
+    },
+    "vector": {
+      "retrieval": {
+        "mrr": 0.57778,
+        "ndcg": 0.65498,
+        "precision": 0.17778,
+        "recall": 0.88889
+      },
+      "generation": {
+        "abstained": 0.2381,
+        "citation": 0.7619,
+        "correct": 0.90476,
+        "faithful": 0.7619,
+        "hallucinated": 0.0
+      },
+      "abstention_accuracy": 0.9047619047619048,
+      "latency_ms": {
+        "p50": 5.24,
+        "p95": 15.45,
+        "p99": 20.0
+      }
+    },
+    "hybrid": {
+      "retrieval": {
+        "mrr": 0.61111,
+        "ndcg": 0.65344,
+        "precision": 0.15556,
+        "recall": 0.77778
+      },
+      "generation": {
+        "abstained": 0.33333,
+        "citation": 0.66667,
+        "correct": 0.80952,
+        "faithful": 0.66667,
+        "hallucinated": 0.0
+      },
+      "abstention_accuracy": 0.8095238095238095,
+      "latency_ms": {
+        "p50": 6.51,
+        "p95": 8.98,
+        "p99": 11.27
+      }
+    },
+    "reranked": {
+      "retrieval": {
+        "mrr": 0.7037,
+        "ndcg": 0.75132,
+        "precision": 0.17778,
+        "recall": 0.88889
+      },
+      "generation": {
+        "abstained": 0.2381,
+        "citation": 0.7619,
+        "correct": 0.90476,
+        "faithful": 0.7619,
+        "hallucinated": 0.0
+      },
+      "abstention_accuracy": 0.9047619047619048,
+      "latency_ms": {
+        "p50": 143.89,
+        "p95": 280.92,
+        "p99": 300.86
+      }
+    }
+  },
+  "oracle": {
+    "abstained": 0.14286,
+    "citation": 0.85714,
+    "correct": 1.0,
+    "faithful": 0.85714,
+    "hallucinated": 0.0
+  },
+  "cases": [
+    {
+      "company": "Apple",
+      "question": "What was total net sales?",
+      "gold": 16,
+      "results": {
+        "keyword": {
+          "pages": [
+            11,
+            9,
+            10,
+            33,
+            34
+          ],
+          "elapsed_ms": 2.19,
+          "reason": "missing_support",
+          "retrieval": {
+            "recall": 0,
+            "precision": 0,
+            "mrr": 0,
+            "ndcg": 0
+          },
+          "generation": {
+            "correct": false,
+            "abstained": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            34,
+            16,
+            22,
+            11,
+            9
+          ],
+          "elapsed_ms": 12.99,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            34,
+            11,
+            16,
+            9,
+            22
+          ],
+          "elapsed_ms": 6.72,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.3333333333333333,
+            "ndcg": 0.5
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            16,
+            22,
+            23,
+            11,
+            34
+          ],
+          "elapsed_ms": 143.89,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Apple",
+      "question": "What was net income?",
+      "gold": 16,
+      "results": {
+        "keyword": {
+          "pages": [
+            17,
+            16,
+            19,
+            20,
+            23
+          ],
+          "elapsed_ms": 2.26,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            23,
+            34,
+            20,
+            17,
+            16
+          ],
+          "elapsed_ms": 5.02,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.2,
+            "ndcg": 0.38685280723454163
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            23,
+            17,
+            16,
+            20,
+            19
+          ],
+          "elapsed_ms": 6.51,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.3333333333333333,
+            "ndcg": 0.5
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            23,
+            19,
+            16,
+            20,
+            34
+          ],
+          "elapsed_ms": 128.94,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.3333333333333333,
+            "ndcg": 0.5
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Apple",
+      "question": "How much operating profit was reported?",
+      "gold": 16,
+      "results": {
+        "keyword": {
+          "pages": [
+            34,
+            20,
+            16,
+            11,
+            13
+          ],
+          "elapsed_ms": 1.85,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.3333333333333333,
+            "ndcg": 0.5
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            16,
+            34,
+            20,
+            11,
+            8
+          ],
+          "elapsed_ms": 5.3,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            34,
+            11,
+            16,
+            20,
+            33
+          ],
+          "elapsed_ms": 6.49,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.3333333333333333,
+            "ndcg": 0.5
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            34,
+            16,
+            11,
+            20,
+            33
+          ],
+          "elapsed_ms": 172.46,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Apple",
+      "question": "What were total assets?",
+      "gold": 18,
+      "results": {
+        "keyword": {
+          "pages": [
+            18,
+            21,
+            15,
+            35,
+            17
+          ],
+          "elapsed_ms": 0.98,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            18,
+            26,
+            21,
+            16,
+            17
+          ],
+          "elapsed_ms": 2.42,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            18,
+            26,
+            21,
+            16,
+            17
+          ],
+          "elapsed_ms": 2.96,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            18,
+            26
+          ],
+          "elapsed_ms": 80.0,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Apple",
+      "question": "What were total liabilities?",
+      "gold": 18,
+      "results": {
+        "keyword": {
+          "pages": [
+            29,
+            18,
+            21,
+            26,
+            20
+          ],
+          "elapsed_ms": 1.02,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            29,
+            18,
+            21,
+            26,
+            20
+          ],
+          "elapsed_ms": 2.68,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            18,
+            21,
+            26,
+            29,
+            28
+          ],
+          "elapsed_ms": 2.98,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            18,
+            29,
+            26,
+            21,
+            28
+          ],
+          "elapsed_ms": 117.28,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Apple",
+      "question": "What was cash generated by operating activities?",
+      "gold": 20,
+      "results": {
+        "keyword": {
+          "pages": [
+            20,
+            24,
+            12,
+            23,
+            29
+          ],
+          "elapsed_ms": 1.8,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            20,
+            24,
+            11,
+            21,
+            29
+          ],
+          "elapsed_ms": 6.47,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            20,
+            24,
+            29,
+            12,
+            21
+          ],
+          "elapsed_ms": 7.18,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            20,
+            24,
+            12,
+            29,
+            23
+          ],
+          "elapsed_ms": 280.92,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Apple",
+      "question": "What was revenue for the Mars division?",
+      "gold": null,
+      "results": {
+        "keyword": {
+          "pages": [
+            22,
+            21,
+            18,
+            23,
+            28
+          ],
+          "elapsed_ms": 1.84,
+          "reason": "unsupported_qualifier",
+          "retrieval": {},
+          "generation": {
+            "abstained": true,
+            "correct": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            21,
+            34,
+            23,
+            20,
+            22
+          ],
+          "elapsed_ms": 5.6,
+          "reason": "unsupported_qualifier",
+          "retrieval": {},
+          "generation": {
+            "abstained": true,
+            "correct": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            21,
+            22,
+            23,
+            34,
+            18
+          ],
+          "elapsed_ms": 6.81,
+          "reason": "unsupported_qualifier",
+          "retrieval": {},
+          "generation": {
+            "abstained": true,
+            "correct": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            23,
+            28,
+            22,
+            34,
+            21
+          ],
+          "elapsed_ms": 246.53,
+          "reason": "unsupported_qualifier",
+          "retrieval": {},
+          "generation": {
+            "abstained": true,
+            "correct": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "abstained": true,
+        "correct": true,
+        "citation": false,
+        "faithful": false,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Microsoft",
+      "question": "What was total revenue?",
+      "gold": 24,
+      "results": {
+        "keyword": {
+          "pages": [
+            29,
+            31,
+            11,
+            17,
+            19
+          ],
+          "elapsed_ms": 3.17,
+          "reason": "missing_support",
+          "retrieval": {
+            "recall": 0,
+            "precision": 0,
+            "mrr": 0,
+            "ndcg": 0
+          },
+          "generation": {
+            "correct": false,
+            "abstained": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            29,
+            53,
+            61,
+            19,
+            30
+          ],
+          "elapsed_ms": 20.0,
+          "reason": "missing_support",
+          "retrieval": {
+            "recall": 0,
+            "precision": 0,
+            "mrr": 0,
+            "ndcg": 0
+          },
+          "generation": {
+            "correct": false,
+            "abstained": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            29,
+            31,
+            19,
+            30,
+            53
+          ],
+          "elapsed_ms": 6.79,
+          "reason": "missing_support",
+          "retrieval": {
+            "recall": 0,
+            "precision": 0,
+            "mrr": 0,
+            "ndcg": 0
+          },
+          "generation": {
+            "correct": false,
+            "abstained": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            24,
+            53,
+            11,
+            61,
+            2
+          ],
+          "elapsed_ms": 238.11,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Microsoft",
+      "question": "What was net profit?",
+      "gold": 24,
+      "results": {
+        "keyword": {
+          "pages": [
+            15,
+            37,
+            39,
+            38,
+            25
+          ],
+          "elapsed_ms": 4.18,
+          "reason": "missing_support",
+          "retrieval": {
+            "recall": 0,
+            "precision": 0,
+            "mrr": 0,
+            "ndcg": 0
+          },
+          "generation": {
+            "correct": false,
+            "abstained": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            15,
+            38,
+            37,
+            43,
+            27
+          ],
+          "elapsed_ms": 5.28,
+          "reason": "missing_support",
+          "retrieval": {
+            "recall": 0,
+            "precision": 0,
+            "mrr": 0,
+            "ndcg": 0
+          },
+          "generation": {
+            "correct": false,
+            "abstained": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            38,
+            15,
+            37,
+            43,
+            27
+          ],
+          "elapsed_ms": 8.98,
+          "reason": "missing_support",
+          "retrieval": {
+            "recall": 0,
+            "precision": 0,
+            "mrr": 0,
+            "ndcg": 0
+          },
+          "generation": {
+            "correct": false,
+            "abstained": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            15,
+            37,
+            16,
+            11,
+            38
+          ],
+          "elapsed_ms": 162.38,
+          "reason": "missing_support",
+          "retrieval": {
+            "recall": 0,
+            "precision": 0,
+            "mrr": 0,
+            "ndcg": 0
+          },
+          "generation": {
+            "correct": false,
+            "abstained": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Microsoft",
+      "question": "What was operating income?",
+      "gold": 24,
+      "results": {
+        "keyword": {
+          "pages": [
+            13,
+            60,
+            16,
+            24,
+            12
+          ],
+          "elapsed_ms": 4.01,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.25,
+            "ndcg": 0.43067655807339306
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            60,
+            13,
+            14,
+            24,
+            15
+          ],
+          "elapsed_ms": 5.24,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.25,
+            "ndcg": 0.43067655807339306
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            60,
+            13,
+            16,
+            12,
+            14
+          ],
+          "elapsed_ms": 8.34,
+          "reason": "missing_support",
+          "retrieval": {
+            "recall": 0,
+            "precision": 0,
+            "mrr": 0,
+            "ndcg": 0
+          },
+          "generation": {
+            "correct": false,
+            "abstained": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            12,
+            13,
+            16,
+            60,
+            11
+          ],
+          "elapsed_ms": 258.58,
+          "reason": "missing_support",
+          "retrieval": {
+            "recall": 0,
+            "precision": 0,
+            "mrr": 0,
+            "ndcg": 0
+          },
+          "generation": {
+            "correct": false,
+            "abstained": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Microsoft",
+      "question": "What were total assets?",
+      "gold": 26,
+      "results": {
+        "keyword": {
+          "pages": [
+            42,
+            32,
+            26,
+            35,
+            36
+          ],
+          "elapsed_ms": 2.11,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.3333333333333333,
+            "ndcg": 0.5
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            47,
+            26,
+            45,
+            46,
+            42
+          ],
+          "elapsed_ms": 2.6,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            26,
+            45,
+            47,
+            46,
+            44
+          ],
+          "elapsed_ms": 4.25,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            26,
+            45,
+            32,
+            36,
+            47
+          ],
+          "elapsed_ms": 264.9,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Microsoft",
+      "question": "What were total liabilities?",
+      "gold": 26,
+      "results": {
+        "keyword": {
+          "pages": [
+            35,
+            42,
+            54,
+            26,
+            27
+          ],
+          "elapsed_ms": 2.1,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.25,
+            "ndcg": 0.43067655807339306
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            55,
+            45,
+            54,
+            26,
+            27
+          ],
+          "elapsed_ms": 2.73,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.25,
+            "ndcg": 0.43067655807339306
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            54,
+            26,
+            27,
+            45,
+            42
+          ],
+          "elapsed_ms": 4.33,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            26,
+            54,
+            45,
+            42,
+            43
+          ],
+          "elapsed_ms": 126.19,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Microsoft",
+      "question": "What was cash from operations?",
+      "gold": 27,
+      "results": {
+        "keyword": {
+          "pages": [
+            27,
+            16,
+            11,
+            17,
+            12
+          ],
+          "elapsed_ms": 3.3,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            17,
+            27,
+            53,
+            43,
+            60
+          ],
+          "elapsed_ms": 6.07,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            27,
+            17,
+            53,
+            16,
+            43
+          ],
+          "elapsed_ms": 8.41,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            17,
+            27,
+            16,
+            53,
+            43
+          ],
+          "elapsed_ms": 254.49,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Microsoft",
+      "question": "What was the annual lunar mining budget?",
+      "gold": null,
+      "results": {
+        "keyword": {
+          "pages": [
+            1,
+            32,
+            7,
+            35,
+            2
+          ],
+          "elapsed_ms": 2.35,
+          "reason": "missing_support",
+          "retrieval": {},
+          "generation": {
+            "abstained": true,
+            "correct": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            2,
+            32,
+            27,
+            44,
+            60
+          ],
+          "elapsed_ms": 2.62,
+          "reason": "missing_support",
+          "retrieval": {},
+          "generation": {
+            "abstained": true,
+            "correct": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            2,
+            1,
+            32,
+            7,
+            27
+          ],
+          "elapsed_ms": 4.75,
+          "reason": "missing_support",
+          "retrieval": {},
+          "generation": {
+            "abstained": true,
+            "correct": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            49,
+            2,
+            51,
+            1,
+            32
+          ],
+          "elapsed_ms": 300.86,
+          "reason": "missing_support",
+          "retrieval": {},
+          "generation": {
+            "abstained": true,
+            "correct": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "abstained": true,
+        "correct": true,
+        "citation": false,
+        "faithful": false,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Tesla",
+      "question": "What were total revenues?",
+      "gold": 10,
+      "results": {
+        "keyword": {
+          "pages": [
+            10,
+            4,
+            11,
+            5,
+            29
+          ],
+          "elapsed_ms": 2.65,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            10,
+            4,
+            15,
+            38,
+            5
+          ],
+          "elapsed_ms": 15.45,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            10,
+            4,
+            15,
+            38,
+            5
+          ],
+          "elapsed_ms": 6.28,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            10,
+            4,
+            15,
+            38
+          ],
+          "elapsed_ms": 91.32,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Tesla",
+      "question": "What was net income?",
+      "gold": 10,
+      "results": {
+        "keyword": {
+          "pages": [
+            23,
+            11,
+            18,
+            13,
+            10
+          ],
+          "elapsed_ms": 3.16,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.2,
+            "ndcg": 0.38685280723454163
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            23,
+            12,
+            11,
+            18,
+            10
+          ],
+          "elapsed_ms": 5.09,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.2,
+            "ndcg": 0.38685280723454163
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            23,
+            11,
+            18,
+            13,
+            12
+          ],
+          "elapsed_ms": 7.73,
+          "reason": "missing_support",
+          "retrieval": {
+            "recall": 0,
+            "precision": 0,
+            "mrr": 0,
+            "ndcg": 0
+          },
+          "generation": {
+            "correct": false,
+            "abstained": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            18,
+            11,
+            10,
+            13,
+            23
+          ],
+          "elapsed_ms": 121.33,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.3333333333333333,
+            "ndcg": 0.5
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Tesla",
+      "question": "How much was income from operations?",
+      "gold": 10,
+      "results": {
+        "keyword": {
+          "pages": [
+            10,
+            4,
+            2,
+            29,
+            23
+          ],
+          "elapsed_ms": 2.17,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            10,
+            13,
+            8,
+            5,
+            12
+          ],
+          "elapsed_ms": 4.26,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            10,
+            13,
+            33,
+            5,
+            4
+          ],
+          "elapsed_ms": 6.04,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            10,
+            13,
+            8,
+            5,
+            12
+          ],
+          "elapsed_ms": 100.69,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Tesla",
+      "question": "What were total assets?",
+      "gold": 9,
+      "results": {
+        "keyword": {
+          "pages": [
+            9,
+            37,
+            23,
+            31,
+            21
+          ],
+          "elapsed_ms": 1.59,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            37,
+            9,
+            22,
+            29,
+            23
+          ],
+          "elapsed_ms": 2.41,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            37,
+            9,
+            22,
+            29,
+            23
+          ],
+          "elapsed_ms": 3.52,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            37,
+            9,
+            22,
+            29
+          ],
+          "elapsed_ms": 78.4,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Tesla",
+      "question": "What were total liabilities?",
+      "gold": 9,
+      "results": {
+        "keyword": {
+          "pages": [
+            9,
+            37,
+            26,
+            35,
+            13
+          ],
+          "elapsed_ms": 1.49,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            9,
+            26,
+            37,
+            27,
+            29
+          ],
+          "elapsed_ms": 2.69,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            9,
+            37,
+            26,
+            29,
+            35
+          ],
+          "elapsed_ms": 3.64,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            37,
+            9,
+            29,
+            26,
+            35
+          ],
+          "elapsed_ms": 73.43,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Tesla",
+      "question": "What was operating cash flow?",
+      "gold": 13,
+      "results": {
+        "keyword": {
+          "pages": [
+            13,
+            30,
+            8
+          ],
+          "elapsed_ms": 2.56,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            13,
+            8
+          ],
+          "elapsed_ms": 5.46,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            13,
+            8,
+            30
+          ],
+          "elapsed_ms": 7.58,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            13
+          ],
+          "elapsed_ms": 107.38,
+          "reason": null,
+          "retrieval": {
+            "recall": 1,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "generation": {
+            "correct": true,
+            "abstained": false,
+            "citation": true,
+            "faithful": true,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "correct": true,
+        "abstained": false,
+        "citation": true,
+        "faithful": true,
+        "hallucinated": false
+      }
+    },
+    {
+      "company": "Tesla",
+      "question": "What was the forecast for 2035 revenue?",
+      "gold": null,
+      "results": {
+        "keyword": {
+          "pages": [
+            5,
+            27,
+            4,
+            37,
+            16
+          ],
+          "elapsed_ms": 3.48,
+          "reason": "unsupported_qualifier",
+          "retrieval": {},
+          "generation": {
+            "abstained": true,
+            "correct": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "vector": {
+          "pages": [
+            5,
+            27,
+            36,
+            16,
+            38
+          ],
+          "elapsed_ms": 6.67,
+          "reason": "unsupported_qualifier",
+          "retrieval": {},
+          "generation": {
+            "abstained": true,
+            "correct": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "hybrid": {
+          "pages": [
+            5,
+            16,
+            9,
+            27,
+            4
+          ],
+          "elapsed_ms": 11.27,
+          "reason": "unsupported_qualifier",
+          "retrieval": {},
+          "generation": {
+            "abstained": true,
+            "correct": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        },
+        "reranked": {
+          "pages": [
+            16,
+            38,
+            5,
+            27,
+            4
+          ],
+          "elapsed_ms": 205.27,
+          "reason": "unsupported_qualifier",
+          "retrieval": {},
+          "generation": {
+            "abstained": true,
+            "correct": true,
+            "citation": false,
+            "faithful": false,
+            "hallucinated": false
+          }
+        }
+      },
+      "oracle": {
+        "abstained": true,
+        "correct": true,
+        "citation": false,
+        "faithful": false,
+        "hallucinated": false
+      }
+    }
+  ],
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "cpu": "arm",
+    "samples": 21,
+    "answerable": 18,
+    "unanswerable": 3,
+    "latency": "warm in-process CPU inference; local API/network excluded"
+  }
+}

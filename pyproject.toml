@@ -1,0 +1,14 @@
+[tool.pytest.ini_options]
+testpaths=["tests"]
+pythonpath=["."]
+
+[tool.mypy]
+check_untyped_defs=true
+ignore_missing_imports=true
+plugins=["pydantic.mypy"]
+files=["app.py","main.py","observability.py","config","routes","database","ingestion","rag","vectorstore","llm","scripts","migrations","evals","research","cache"]
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","B","ASYNC","LOG"]
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends","fastapi.Query"]

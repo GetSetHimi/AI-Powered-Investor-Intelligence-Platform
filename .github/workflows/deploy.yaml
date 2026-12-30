@@ -1,0 +1,25 @@
+name: Manual Azure image build
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  tests:
+    uses: ./.github/workflows/ci.yaml
+  publish-image:
+    needs: tests
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      - name: Publish commit image to ACR
+        env:
+          REGISTRY: ${{ secrets.ACR_NAME }}
+          SERVER: ${{ secrets.ACR_LOGIN_SERVER }}
+        run: |
+          az acr login --name "$REGISTRY"
+          docker build -f dockerfile -t "$SERVER/invint:$GITHUB_SHA" .
+          docker push "$SERVER/invint:$GITHUB_SHA"

@@ -1,0 +1,38 @@
+{
+  "uid": "investor-platform",
+  "title": "Investor Intelligence Platform",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "API request rate",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sum by (route) (rate(investor_http_requests_total[5m]))", "refId": "A" }]
+    },
+    {
+      "id": 2,
+      "title": "API p95 latency",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "expr": "histogram_quantile(0.95, sum by (le, route) (rate(investor_http_request_duration_seconds_bucket[5m])))", "refId": "A" }]
+    },
+    {
+      "id": 3,
+      "title": "Answer cache events",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [{ "expr": "sum by (result) (rate(investor_answer_cache_events_total[5m]))", "refId": "A" }]
+    },
+    {
+      "id": 4,
+      "title": "Ingestion jobs by state",
+      "type": "barchart",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [{ "expr": "investor_ingestion_jobs", "refId": "A" }]
+    }
+  ]
+}
