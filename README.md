@@ -63,6 +63,7 @@ The API is a modular monolith with separately run PostgreSQL-leased workers. Pos
 - [Local ingestion and migrations](docs/PHASE_2.md)
 - [Tenant and cache controls](docs/PHASE_5.md)
 - [Observability and outstanding validation](docs/PHASE_6.md)
+- [Vercel deployment guide](docs/VERCEL_DEPLOYMENT.md)
 
 ## Measured results and limits
 
