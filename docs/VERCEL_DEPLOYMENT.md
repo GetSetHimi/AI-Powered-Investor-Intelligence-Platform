@@ -7,15 +7,14 @@ Vercel serves FastAPI as a Python Function. The ingestion worker runs as a Verce
 Add these values in the Vercel project settings for the environments you use:
 
 - `DATABASE_URL`: PostgreSQL connection string. Use a restricted runtime role for the app.
-- `MIGRATION_URL`: owner/migration connection, used only by Alembic and research-checkpoint setup.
 - `JWT_SECRET`: random secret of at least 32 characters.
 - `ORGANIZATION` and `OPERATOR`: initial tenant and owner actor identifiers.
 - `ENVIRONMENT=production` and `MULTI_TENANT=true`.
 - `REDIS_URL` is optional; without it, the app runs without Redis caching.
 
-Set `DATABASE_URL` to a restricted role using the `postgresql+psycopg` driver and `sslmode=verify-full`. The default Neon owner URL using `sslmode=require` does not meet the app's production URL validation. Keep the owner connection in `MIGRATION_URL` only. Add both database URLs and the JWT secret as encrypted Vercel variables; never commit them or put them in build logs.
+Set `DATABASE_URL` to a restricted role using the `postgresql+psycopg` driver and `sslmode=verify-full`. The default Neon owner URL using `sslmode=require` does not meet the app's production URL validation. Add the runtime database URL and JWT secret as encrypted Vercel variables; never commit them or put them in build logs. Do not store the owner URL in Vercel.
 
-Run `alembic upgrade head` and `python -m scripts.setup_research` against Neon before routing production traffic. The migration commands read `MIGRATION_URL`; the API and worker read `DATABASE_URL`.
+Run `alembic upgrade head` and `python -m scripts.setup_research` against Neon before routing production traffic. The migration commands read `MIGRATION_URL` from the local shell; the API and worker read `DATABASE_URL` from Vercel.
 
 ## Verify
 
